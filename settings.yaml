@@ -1,0 +1,51 @@
+# ============================================================
+# AI Content Studio — Core Settings
+# ============================================================
+
+# >>> REQUIRED: fill this in before running for real <<<
+# Examples: "B2B SaaS marketing", "personal finance for Gen Z",
+#           "no-code automation tools", "women's strength training"
+niche: "REPLACE_ME"
+
+# --- Accuracy / Fact-Check Engine ---
+# Raised from the 95% baseline to 97% per current requirement.
+# See core/fact_checker.py for how this number is enforced.
+accuracy_threshold: 0.97          # minimum confidence score to approve a trend
+min_corroborating_sources: 4      # was 3 at the 95% tier — raised for 97%
+source_diversity_required: true   # corroborating sources must be different outlets/parents
+
+# --- Daily Distribution Blueprint ---
+# All platforms run simultaneously, every day.
+platforms:
+  - twitter
+  - linkedin
+  - reels
+  - carousel
+
+daily_blueprint:
+  twitter: 3       # X posts
+  linkedin: 2      # LinkedIn posts
+  reels: 2         # Reels hooks/scripts
+  carousel: 1      # Carousel storyboard
+
+angle_types:
+  - "contrarian_take"
+  - "analytical_breakdown"
+  - "beginners_framework"
+
+# --- Schedule ---
+schedule_time: "08:00"   # local time the Daily Planner dashboard is generated
+timezone: "Asia/Kolkata"
+
+# --- Voice Vault ---
+voice_vault_path: "data/voice_samples"
+voice_vault_min_samples: 10
+voice_vault_max_samples: 15
+
+# --- LLM ---
+llm_model: "claude-sonnet-4-6"
+
+# --- Mock mode ---
+# If true (or if API keys are missing), every engine uses simulated
+# data so you can see the full pipeline run end-to-end with no keys.
+use_mock_data: true
